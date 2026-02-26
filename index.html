@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional color picker with complementary, triadic, and analogous color schemes">
+    <title>Color Picker - Generate Color Schemes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Color Picker</h1>
+            <p class="subtitle">Pick a color and explore harmonious palettes</p>
+        </header>
+        
+        <div class="picker-section">
+            <div class="picker-tabs">
+                <button class="tab-btn active" data-tab="wheel" aria-label="Color wheel picker">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                    Color Wheel
+                </button>
+                <button class="tab-btn" data-tab="image" aria-label="Image color picker">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    From Image
+                </button>
+            </div>
+
+            <div class="tab-content active" id="wheelTab">
+                <div class="color-wheel-container">
+                    <canvas id="colorWheel" width="300" height="300" aria-label="Color wheel picker"></canvas>
+                    <div class="picker-cursor" id="pickerCursor" role="presentation"></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="imageTab">
+                <div class="image-upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" class="visually-hidden">
+                    <label for="imageInput" class="upload-label">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Click to upload or drag & drop</span>
+                        <span class="upload-hint">PNG, JPG, GIF up to 10MB</span>
+                    </label>
+                </div>
+                <div class="image-picker-container" id="imagePickerContainer" style="display: none;">
+                    <canvas id="imageCanvas" aria-label="Image color picker"></canvas>
+                    <div class="image-picker-cursor" id="imagePickerCursor" role="presentation"></div>
+                    <button class="remove-image-btn" id="removeImageBtn" aria-label="Remove image">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="hexInput" class="visually-hidden">Hex color code</label>
+                <input 
+                    type="text" 
+                    id="hexInput" 
+                    value="#3498db" 
+                    maxlength="7"
+                    pattern="^#[0-9A-Fa-f]{6}$"
+                    aria-label="Hex color input"
+                    placeholder="#000000"
+                >
+                <button id="copyBtn" class="copy-btn" aria-label="Copy hex color">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="5" width="9" height="9" rx="1"></rect>
+                        <path d="M3 11V3a2 2 0 0 1 2-2h8"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="selected-color">
+            <div class="color-box" id="selectedColor" role="img" aria-label="Selected color preview"></div>
+            <div class="color-info" id="colorInfo"></div>
+        </div>
+
+        <div class="schemes">
+            <div class="scheme-section">
+                <h2>Complementary</h2>
+                <p class="scheme-description">Colors opposite on the color wheel</p>
+                <div class="color-row" id="complementary" role="list"></div>
+            </div>
+
+            <div class="scheme-section">
+                <h2>Triadic</h2>
+                <p class="scheme-description">Three colors evenly spaced around the wheel</p>
+                <div class="color-row" id="triadic" role="list"></div>
+            </div>
+
+            <div class="scheme-section">
+                <h2>Analogous</h2>
+                <p class="scheme-description">Colors adjacent on the color wheel</p>
+                <div class="color-row" id="analogous" role="list"></div>
+            </div>
+
+            <div class="scheme-section">
+                <h2>Shades & Tints</h2>
+                <p class="scheme-description">Variations in lightness</p>
+                <div class="color-row" id="shades" role="list"></div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
